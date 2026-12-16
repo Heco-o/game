@@ -10,15 +10,9 @@ android {
 
     defaultConfig {
         applicationId = "com.example.maze"
-        
         enableKotlin = false
-
-        // Android 9 (Pie) is API 28.
         minSdk = 28
-
-        // Latest stable Android platform as of 2026-11-25.
         targetSdk = 36
-
         versionCode = 1
         versionName = "1.0"
 
@@ -29,9 +23,9 @@ android {
         externalNativeBuild {
             cmake {
                 cppFlags += listOf("-std=c++20")
-
                 arguments += listOf(
-                    "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache"
+                    "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
+                    "-DRENDER_BACKEND=SFML"
                 )
             }
         }
@@ -39,7 +33,7 @@ android {
 
     externalNativeBuild {
         cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
+            path = file("../CMakeLists.txt")
             version = "4.1.2"
         }
     }
