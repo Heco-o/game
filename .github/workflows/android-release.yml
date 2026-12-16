@@ -40,10 +40,12 @@ jobs:
         with:
           gradle-version: "9.9.2"
 
-      - name: Install ccache
+      - name: Ensure ccache is available
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ccache
+          if ! command -v ccache >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ccache
+          fi
           ccache --version
 
       - name: Cache ccache
