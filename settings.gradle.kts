@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MazeGame"
+rootProject.name = "Game"
 include(":app")

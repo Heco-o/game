@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.maze"
+    namespace = "com.example.game"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "com.example.maze"
+        applicationId = "com.example.game"
         enableKotlin = false
         minSdk = 28
         targetSdk = 36
