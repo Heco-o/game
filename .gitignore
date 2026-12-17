@@ -4,5 +4,6 @@ local.properties
 .cxx/
 .externalNativeBuild/
 build/
+rbuild/
 app/build/
 *.iml

@@ -1,33 +1,16 @@
 #include <entt/entt.hpp>
-
 #include <glm/glm.hpp>
 
 #include <atomic>
-#include <mutex>
 #include <thread>
-#include <random>
-#include <cstdint>
-#include <functional>
-#include <unordered_set>
-#include <unordered_map>
-
-#include <iostream>
-#include <stdexcept>
-
-#include <chrono>
-#include <ranges>
-#include <cmath>
-#include <optional>
-#include <string>
-#include <string_view>
-#include <utility>
-#include <concepts>
 
 
 import Game;
 import Render;
+import Globals;
 
 using namespace Game;
+using namespace Globals;
 
 int main() {
 	entt::registry registry;

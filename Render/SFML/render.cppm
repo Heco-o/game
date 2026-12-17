@@ -26,7 +26,7 @@ module;
 
 export module Render;
 
-import Game;
+import Globals;
 
 template<typename T>
 inline constexpr glm::tvec2<T> toGlm(const sf::Vector2<T>& v){
@@ -47,8 +47,8 @@ struct RenderContext {
 	sf::Text fpsText;
 	sf::Text tpsText;
 	
-	std::unordered_map<entt::entity, Game::RenderCommand> renderCommands;
-	std::unordered_map<entt::entity, Game::RenderObject> renderObjects;
+	std::unordered_map<entt::entity, Globals::RenderCommand> renderCommands;
+	std::unordered_map<entt::entity, Globals::RenderObject> renderObjects;
 	
 	RenderContext() : window(sf::VideoMode::getDesktopMode(), "", sf::State::Fullscreen),
 					font(fontInit()),
@@ -57,7 +57,7 @@ struct RenderContext {
 		//window.setVerticalSync(false);
 		//window.setFramerateLimit(60);
 		
-		Game::windowSize.store(toGlm(window.getSize()), std::memory_order_relaxed);
+		Globals::windowSize.store(toGlm(window.getSize()), std::memory_order_relaxed);
 		
 		fpsText.setCharacterSize(30);
 		tpsText.setCharacterSize(30);
@@ -97,18 +97,18 @@ export void render() {
 	
 	sf::CircleShape circleShape;
 	sf::RectangleShape rectangleShape;
-	while (Game::running.load(std::memory_order_relaxed)) {
+	while (Globals::keepApplicationAlive.load(std::memory_order_relaxed)) {
 		while (const std::optional<sf::Event> event = ctx.window.pollEvent()) {
 			if (event->is<sf::Event::Closed>()) {
-				Game::running.store(false, std::memory_order_relaxed);
+				Globals::keepApplicationAlive.store(false, std::memory_order_relaxed);
 			}
 		}
 		
-		if (Game::renderQueue.consume(ctx.renderCommands)) {
+		if (Globals::renderQueue.consume(ctx.renderCommands)) {
 			for (const auto& [entity, command] : ctx.renderCommands) {
-				if (command.type == Game::RenderCommand::Type::Update) {
+				if (command.type == Globals::RenderCommand::Type::Update) {
 					ctx.renderObjects.insert_or_assign(entity, command.object);
-				} else if (command.type == Game::RenderCommand::Type::Destroy) {
+				} else if (command.type == Globals::RenderCommand::Type::Destroy) {
 					ctx.renderObjects.erase(entity);
 				}
 			}
@@ -124,14 +124,14 @@ export void render() {
 			window.draw(rectangleShape);
 		}
 		*/
-		for (const Game::RenderObject& object : std::views::values(ctx.renderObjects)) {
-			if (object.shape == Game::RenderObject::Shape::Circle) {
+		for (const Globals::RenderObject& object : std::views::values(ctx.renderObjects)) {
+			if (object.shape == Globals::RenderObject::Shape::Circle) {
 				circleShape.setRadius(object.sizeX);
 				circleShape.setPosition({object.pos.v.x, object.pos.v.y});
 				circleShape.setFillColor(sf::Color(object.color));
 				
 				ctx.window.draw(circleShape);
-			} else if (object.shape == Game::RenderObject::Shape::Rectangle) {
+			} else if (object.shape == Globals::RenderObject::Shape::Rectangle) {
 				rectangleShape.setSize({object.sizeX, object.sizeY});
 				rectangleShape.setPosition({object.pos.v.x, object.pos.v.y});
 				rectangleShape.setFillColor(sf::Color(object.color));
@@ -147,12 +147,12 @@ export void render() {
 		
 		if (elapsed.count() >= 1.0) {
 			fps = frameCount / elapsed.count();
-			Game::FPS.store(fps, std::memory_order_relaxed);
+			Globals::FPS.store(fps, std::memory_order_relaxed);
 			frameCount = 0;
 			lastUpdate = now;
 			
 			ctx.fpsText.setString("FPS: " + std::to_string(std::lround(fps)));
-			ctx.tpsText.setString("TPS: " + std::to_string(std::lround(Game::TPS.load(std::memory_order_relaxed))));
+			ctx.tpsText.setString("TPS: " + std::to_string(std::lround(Globals::TPS.load(std::memory_order_relaxed))));
 		}
 		
 		ctx.window.draw(ctx.fpsText);
