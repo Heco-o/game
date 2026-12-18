@@ -27,16 +27,8 @@ module;
 export module Render;
 
 import Globals;
-
-template<typename T>
-inline constexpr glm::tvec2<T> toGlm(const sf::Vector2<T>& v){
-	return {v.x, v.y};
-}
-
-template<typename T>
-inline constexpr sf::Vector2<T> toSfml(const glm::tvec2<T>& v){
-	return {v.x, v.y};
-}
+import Utility;
+import Joystick;
 
 namespace Render {
 
@@ -87,6 +79,7 @@ export void initialize() {
 
 export void render() {
 	RenderContext& ctx = *oRenderCtx;
+	VirtualJoystick joystick(toSfml(Globals::windowSize.load(std::memory_order_relaxed) - 145.f), 110.f);
 	
 	using Clock = std::chrono::steady_clock;
 
@@ -99,6 +92,8 @@ export void render() {
 	sf::RectangleShape rectangleShape;
 	while (Globals::keepApplicationAlive.load(std::memory_order_relaxed)) {
 		while (const std::optional<sf::Event> event = ctx.window.pollEvent()) {
+			joystick.handleEvent(*event, ctx.window);
+			
 			if (event->is<sf::Event::Closed>()) {
 				Globals::keepApplicationAlive.store(false, std::memory_order_relaxed);
 			}
@@ -157,6 +152,8 @@ export void render() {
 		
 		ctx.window.draw(ctx.fpsText);
 		ctx.window.draw(ctx.tpsText);
+		
+		joystick.draw(ctx.window);
 		
 		ctx.window.display();
 	}

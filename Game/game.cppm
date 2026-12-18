@@ -27,6 +27,7 @@ export module Game;
 
 import Components;
 import Globals;
+import Utility;
 
 using namespace Globals;
 
