@@ -93,6 +93,7 @@ export void render() {
 	while (Globals::keepApplicationAlive.load(std::memory_order_relaxed)) {
 		while (const std::optional<sf::Event> event = ctx.window.pollEvent()) {
 			joystick.handleEvent(*event, ctx.window);
+			Globals::inputState.store(toGlm(joystick.getDirection()), std::memory_order_relaxed);
 			
 			if (event->is<sf::Event::Closed>()) {
 				Globals::keepApplicationAlive.store(false, std::memory_order_relaxed);

@@ -60,18 +60,18 @@ void logicThread(entt::registry& registry) {
 		previousTime = currentTime;
 		
 		
-		/*
-		const Input input = getInput(); //Input Stage
+		//const Input input = getInput(); //Input Stage
 		
 		
 		Position& currentPos = registry.get<Position>(playerEntity); // Calculation & Info
 		const Velocity& currentVel = registry.get<const Velocity>(playerEntity);
-		const Rectangle& size = registry.get<const Rectangle>(playerEntity);
-		const Position nextPos{currentPos.v + input.v * currentVel.v * dt};
+		//const Rectangle& size = registry.get<const Rectangle>(playerEntity);
+		const Position nextPos{currentPos.v + Globals::inputState.load(std::memory_order_relaxed) * currentVel.v * dt};
+		
 		
 		
 		if (currentPos.v != nextPos.v) { // Collision Dection & Resolve
-			////
+			/*
 			bool changeX = true, changeY = true;
 			
 			for (const auto& wall : levels[0].walls) {
@@ -103,12 +103,12 @@ void logicThread(entt::registry& registry) {
 				currentPos.v.y = nextPos.v.y;
 				registry.emplace_or_replace<IsRenderUpdated>(playerEntity);
 			}
-			////
+			*/
 			
 			currentPos.v = nextPos.v;
 			registry.emplace_or_replace<IsRenderUpdated>(playerEntity);
 		}
-		*/
+		
 		
 		if (!groupForRenderCommands.empty()) {
 			renderQueue.update([&](std::unordered_map<entt::entity, RenderCommand>& renderCommandsBuffer) {
